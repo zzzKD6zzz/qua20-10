@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖 Chúc cậu 20/10 hạnh phúc 💖</title>
+<style>
+  body {
+    margin: 0;
+    background: radial-gradient(circle at top, #ffb6c1, #ff6b81, #ff4757);
+    height: 100vh;
+    overflow: hidden;
+    font-family: "Comic Sans MS", cursive;
+    color: white;
+    text-align: center;
+  }
+  h1 {
+    margin-top: 80px;
+    font-size: 36px;
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+  @keyframes glow {
+    from { text-shadow: 0 0 10px #fff, 0 0 20px pink; }
+    to { text-shadow: 0 0 20px #fff, 0 0 40px #ff69b4; }
+  }
+  .heart {
+    position: absolute;
+    bottom: -50px;
+    font-size: 24px;
+    animation: floatUp 6s linear infinite;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+  }
+  p {
+    font-size: 20px;
+    line-height: 1.5;
+  }
+
+  .gift {
+    position: absolute;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 60px;
+    cursor: pointer;
+    animation: bounce 1.5s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translate(-50%, 0); }
+    50% { transform: translate(-50%, -15px); }
+  }
+
+  .hint {
+    position: absolute;
+    bottom: 170px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 18px;
+    color: #fff;
+    animation: blink 1.2s infinite;
+    text-shadow: 0 0 8px #fff, 0 0 15px pink;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .message {
+    display: none;
+    position: absolute;
+    top: 70%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255, 182, 193, 0.9);
+    color: #fff;
+    padding: 20px 30px;
+    border-radius: 20px;
+    font-size: 22px;
+    box-shadow: 0 0 15px white;
+    animation: fadeIn 1s ease forwards;
+  }
+
+  @keyframes fadeIn {
+    from {opacity: 0; transform: translate(-50%, -40%);}
+    to {opacity: 1; transform: translate(-50%, -50%);}
+  }
+
+  /* CSS ảnh nhỏ bay lơ lửng */
+  .floating-img {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    border-radius: 15px;
+    box-shadow: 0 0 10px white;
+    animation: floatAround 6s ease-in-out infinite alternate;
+  }
+
+  @keyframes floatAround {
+    0% { transform: translateY(0px) rotate(0deg); }
+    25% { transform: translateY(-15px) rotate(5deg); }
+    50% { transform: translateY(-30px) rotate(-5deg); }
+    75% { transform: translateY(-15px) rotate(5deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
+  }
+</style>
+</head>
+<body>
+  <h1>💘 Chúc Tiên 20/10 thật hạnh phúc nhé 💘</h1>
+  <p>Luôn xinh đẹp, luôn cười thật tươi,<br>và gặp nhiều điều dễ thương nha 🌸</p>
+  <p style="margin-top: 40px; font-size: 18px;">— Từ người vẫn luôn để ý bé kkk 😳—</p>
+
+  <div class="hint">💝 Bấm vào hộp quà đi nè 💝</div>
+  <div class="gift" onclick="showMessage()">🎁</div>
+  <div class="message" id="msg">💞 Đừng vô tâm với tui nữa nhe, thương lắm á 🥺 💞</div>
+
+  <!-- 3 ảnh nhỏ bay lơ lửng -->
+  <img src="https://i.postimg.cc/HcrfSQ1g/1-ae67030e.jpg" class="floating-img" style="top:10%; left:5%;" alt="ảnh nhỏ 1">
+  <img src="https://i.postimg.cc/1n8LWph7/1-d33564ad.jpg" class="floating-img" style="top:20%; right:5%;" alt="ảnh nhỏ 2">
+  <img src="https://i.postimg.cc/JDs9TbCw/B5-BFCF6-D-60-DA-470-A-9-EEC-CD22-D64-AB7-B.jpg" class="floating-img" style="bottom:15%; left:40%;" alt="ảnh nhỏ 3">
+
+  <script>
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.textContent = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = 3 + Math.random() * 3 + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+    setInterval(createHeart, 200);
+
+    function showMessage() {
+      document.getElementById("msg").style.display = "block";
+      document.querySelector(".hint").style.display = "none";
+    }
+  </script>
+</body>
+</html>
